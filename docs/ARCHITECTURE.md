@@ -4,6 +4,7 @@ This document is the **top-level architecture overview** for DeerFlow. It explai
 "big picture" — how the services, layers, and cross-cutting subsystems fit together — and
 points to the module-level guides that own the depth:
 
+- Current code-level architecture (lead graph, state, middleware, tools) → [`ARCHITECTURE_CURRENT.md`](ARCHITECTURE_CURRENT.md)
 - Backend depth → [`backend/AGENTS.md`](../backend/AGENTS.md) and [`backend/docs/ARCHITECTURE.md`](../backend/docs/ARCHITECTURE.md)
 - Frontend depth → [`frontend/AGENTS.md`](../frontend/AGENTS.md)
 
@@ -189,6 +190,7 @@ These span both layers and require reading multiple files to understand:
 
 ## 7. Where to Go Next
 
+- Current lead-agent graph, state, and middleware → [`ARCHITECTURE_CURRENT.md`](ARCHITECTURE_CURRENT.md)
 - System topology & component depth → [`backend/docs/ARCHITECTURE.md`](../backend/docs/ARCHITECTURE.md)
 - Backend commands, TDD, harness/app boundary, config reload → [`backend/AGENTS.md`](../backend/AGENTS.md)
 - Frontend commands, source layout, streaming data flow → [`frontend/AGENTS.md`](../frontend/AGENTS.md)

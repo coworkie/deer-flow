@@ -150,6 +150,7 @@ DeerFlow is model-agnostic — it works with any LLM that implements the OpenAI-
 - [Backend Architecture](backend/README.md) - Backend architecture and API reference
 - [Conversation Sharing](docs/guide/sharing.md) - Expiring snapshots, file links and previews, and workspace copies
 - [Architecture Overview](docs/ARCHITECTURE.md) - How the services fit together
+- [Current architecture](docs/ARCHITECTURE_CURRENT.md) - Lead graph, state, middleware, and tools as implemented
 - [Contributing Guide](CONTRIBUTING.md) - Development environment, workflow and tests
 - [Changelog](CHANGELOG.md) - Release notes
 

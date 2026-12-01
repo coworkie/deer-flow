@@ -302,7 +302,7 @@ Then `before_agent` hooks:
 
 Then the tool-wrapper tail. First registered is the outermost `wrap_tool_call`:
 
-9. `DanglingToolCallMiddleware` — lead only. Patches tool calls that never received a result.
+9. `DanglingToolCallMiddleware` — patches tool calls that never received a result. Both `build_lead_runtime_middlewares` and `build_subagent_runtime_middlewares` pass `include_dangling_tool_call_patch=True`.
 10. `LLMErrorHandlingMiddleware` — turns provider exceptions and empty stop responses into messages the graph can finish. Retries once.
 11. `ToolReceiptMiddleware` — when receipts are enabled. Outermost so a denied or short-circuited call still gets a receipt.
 12. `ArtifactResolutionMiddleware` — when tool artifacts are enabled. Resolves handles in arguments before policy checks.
@@ -315,8 +315,11 @@ Then the tool-wrapper tail. First registered is the outermost `wrap_tool_call`:
 19. `ToolErrorHandlingMiddleware` — converts tool exceptions into `ToolMessage`s and stamps `deerflow_tool_meta`.
 20. `ArtifactCaptureMiddleware` — records lightweight artifact metadata. `before_model`, so its list position does not change tool wrapping.
 
-Subagents call `build_subagent_runtime_middlewares`, which skips uploads and
-the dangling-tool-call patch and uses a different receipt render mode.
+Subagents call `build_subagent_runtime_middlewares`, which skips uploads
+(`include_uploads=False`) and renders receipts with `receipts_render_mode="always"`.
+The dangling-tool-call patch stays on. The lead uses the configured receipt
+render mode, which defaults to rendering the ledger only while processing
+subagent results.
 
 ### Lead-only, appended by `build_middlewares`
 
@@ -482,7 +485,7 @@ parallelism, a specialist, or context isolation outweighs the startup cost
 | Clarification | `ask_clarification` ends the graph (`Command(goto=END)`). The next user message is a new run on the same thread. Disabled for non-interactive runs (schedules, some channels); the middleware then returns an unattended-risk tool result instead of stopping. | `clarification_middleware.py`, `agents/interaction_policy.py` |
 | Tool approval | `interrupt()` pauses before the bound tool runs. The client resumes with approve or reject. Unknown tool names in `hitl_approval.tools` are warned and ignored. | `approvals/middleware.py`, `gateway/hitl_approval.py` |
 | Queue and steer | Extra user input can be admitted mid-run. `RunInputMiddleware` decides whether to continue after the current step. | `runtime/runs/input_control.py`, `run_input_middleware.py` |
-| Scheduled tasks | `schedule_task` returns a card. The authenticated owner starts the run from the UI. Natural-language confirmation is not an allowlist. | `tools/scheduled_tasks.py`, `tools/AGENTS.md` |
+| Scheduled tasks | `create`, `update`, `pause`, and `resume` are performed by the authenticated host capability, and a saved schedule then runs on its own. Only `action="trial"` does not dispatch: `_trial` returns `requires_user_action="run_once_now"` and the owner starts that one run from the card or `/workspace/scheduled-tasks`. Natural-language confirmation is not an allowlist. | `tools/scheduled_tasks.py`, `app/gateway/scheduled_task_access.py` |
 | Goals | The user (or a route) sets the objective. The evaluator may continue without a new user message until the budget or a `needs_user_input` blocker stops it. | `runtime/goal.py`, `contracts/thread_goal_contract.json` |
 
 ## 8. Tools: how they are bound
