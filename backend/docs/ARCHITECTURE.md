@@ -1,6 +1,9 @@
 # Architecture Overview
 
 This document provides a comprehensive overview of the DeerFlow backend architecture.
+The lead-agent graph, `ThreadState`, and the current middleware chain are in
+[`docs/ARCHITECTURE_CURRENT.md`](../../docs/ARCHITECTURE_CURRENT.md). The middleware
+list in this file is older than `build_middlewares`.
 
 ## System Architecture
 
